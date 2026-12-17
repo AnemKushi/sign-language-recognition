@@ -10,6 +10,7 @@ const CommunicationPage = () => {
   const [webcamOn, setWebcamOn] = useState(false);
   const [detectedText, setDetectedText] = useState("-");
   const [sentence, setSentence] = useState("");
+  const [handVisible, setHandVisible] = useState(true);
 
   const [stablePrediction, setStablePrediction] = useState("");
   const [stableCount, setStableCount] = useState(0);
@@ -111,7 +112,7 @@ const CommunicationPage = () => {
 
       if (data.prediction) {
         const newPrediction = data.prediction;
-        setDetectedText(newPrediction);
+        setDetectedText(newPrediction); setHandVisible(data.hand);
 
         // Stability logic
         if (newPrediction === stablePrediction) {
@@ -152,12 +153,12 @@ const CommunicationPage = () => {
   }, [webcamOn, stablePrediction, stableCount, cooldown]);
 
   useEffect(() => {
-    if (!webcamOn || detectedText !== "-") return;
+    if (!webcamOn || handVisible) return;
     const timer = setTimeout(() => {
       setSentence((prev) => (prev && !prev.endsWith(" ") ? prev + " " : prev));
     }, 2500);
     return () => clearTimeout(timer);
-  }, [webcamOn, detectedText]);
+  }, [webcamOn, handVisible]);
 
   const handleBackspace = () => {
     setSentence((prev) => prev.slice(0, -1));

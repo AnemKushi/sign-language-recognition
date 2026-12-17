@@ -60,7 +60,7 @@ def predict():
             landmarks = normalize(landmarks).reshape(1, -1)
             prediction = stable(clf.predict(landmarks)[0])
 
-        prediction = prediction if results.multi_hand_landmarks else stable(None); return jsonify({"prediction": prediction})
+        prediction = prediction if results.multi_hand_landmarks else stable(None); return jsonify({"prediction": prediction, "hand": bool(results.multi_hand_landmarks)})
 
     except Exception as e:
         return jsonify({"error": str(e)})
