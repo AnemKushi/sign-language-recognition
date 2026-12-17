@@ -1,3 +1,5 @@
+from smooth import stable
+from normalize import normalize
 from flask import Flask, request, jsonify, send_file
 import cv2
 import mediapipe as mp
@@ -21,7 +23,7 @@ from flask_cors import CORS
 CORS(app)
 
 # ---------------- MODEL LOAD -----------------
-MODEL_PATH = r"A:\signlanguage\sign_language_backend\models\sign_model_full.pkl"
+MODEL_PATH = r"A:\signlanguage\sign_language_backend\models\sign_model_norm.pkl"
 clf = joblib.load(MODEL_PATH)
 
 mp_hands = mp.solutions.hands
@@ -55,10 +57,10 @@ def predict():
             for lm in hand_landmarks.landmark:
                 landmarks.extend([lm.x, lm.y, lm.z])
 
-            landmarks = np.array(landmarks).reshape(1, -1)
-            prediction = clf.predict(landmarks)[0]
+            landmarks = normalize(landmarks).reshape(1, -1)
+            prediction = stable(clf.predict(landmarks)[0])
 
-        return jsonify({"prediction": prediction})
+        prediction = prediction if results.multi_hand_landmarks else stable(None); return jsonify({"prediction": prediction})
 
     except Exception as e:
         return jsonify({"error": str(e)})
@@ -242,3 +244,5 @@ def get_sign_image(letter):
 # ---------------- RUN -----------------
 if __name__ == "__main__":
     app.run(debug=True)
+
+
