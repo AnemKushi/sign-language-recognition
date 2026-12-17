@@ -1,0 +1,19 @@
+@"
+node_modules/
+sl_env/
+venv/
+.venv/
+__pycache__/
+*.pyc
+dataset/
+dataset_pretrained/
+pretrained_asl/
+audio_output_*.mp3
+frontend/dist/
+.env
+.env.*
+.vscode/
+.DS_Store
+upload.gitignore
+"@ | Set-Content -Encoding ascii .gitignore
+dataset_landmarks/

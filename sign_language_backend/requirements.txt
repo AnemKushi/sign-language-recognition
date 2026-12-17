@@ -1,0 +1,20 @@
+# Core sign language detection (existing)
+opencv-python>=4.0.0
+mediapipe==0.10.9
+numpy>=1.20.0
+joblib>=1.0.0
+scikit-learn>=0.24.0
+tensorflow-intel==2.13.0
+
+# Flask backend
+flask>=2.0.0
+flask-cors>=4.0.0
+
+# Translation & TTS with compatible protobuf
+google-cloud-translate==3.11.1
+google-cloud-texttospeech==2.13.2
+pyttsx3==2.90
+
+# Ensure protobuf compatibility
+protobuf==3.20.3
+typing-extensions>=3.7.4,<4.6.0
