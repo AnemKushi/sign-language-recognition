@@ -122,7 +122,7 @@ const CommunicationPage = () => {
         }
 
         // Add letter to sentence after stable detection
-        if (stableCount > 6 && newPrediction !== "-") {
+        if (stableCount > 2 && newPrediction !== "-") {
           setSentence((prev) => prev + newPrediction);
 
           // Cooldown to prevent duplicate spam
@@ -150,6 +150,18 @@ const CommunicationPage = () => {
     }
     return () => clearInterval(interval);
   }, [webcamOn, stablePrediction, stableCount, cooldown]);
+
+  useEffect(() => {
+    if (!webcamOn || detectedText !== "-") return;
+    const timer = setTimeout(() => {
+      setSentence((prev) => (prev && !prev.endsWith(" ") ? prev + " " : prev));
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, [webcamOn, detectedText]);
+
+  const handleBackspace = () => {
+    setSentence((prev) => prev.slice(0, -1));
+  };
 
   // ===== CLEAR SENTENCE =====
   const handleClear = () => {
@@ -429,6 +441,9 @@ const CommunicationPage = () => {
           <h3>Formed Sentence:</h3>
           <p>{sentence || "Waiting for input..."}</p>
           <div style={{ display: "flex", gap: "10px", marginTop: "10px", flexWrap: "wrap" }}>
+            <button className="clear-btn" onClick={handleBackspace}>
+              Backspace
+            </button>
             <button className="clear-btn" onClick={handleClear}>
               Clear
             </button>
